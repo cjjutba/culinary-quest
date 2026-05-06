@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-pixel: 'Press Start 2P', monospace;
+
+  --color-world-knife-primary: #3a5a40;
+  --color-world-knife-secondary: #588157;
+  --color-world-knife-accent: #a3b18a;
+
+  --color-world-measure-primary: #264653;
+  --color-world-measure-secondary: #2a9d8f;
+  --color-world-measure-accent: #e9c46a;
+
+  --color-world-cookware-primary: #6a040f;
+  --color-world-cookware-secondary: #9d0208;
+  --color-world-cookware-accent: #dc2f02;
+
+  --color-world-bake-primary: #ffafcc;
+  --color-world-bake-secondary: #cdb4db;
+  --color-world-bake-accent: #bde0fe;
+
+  --color-world-gadget-primary: #22223b;
+  --color-world-gadget-secondary: #4a4e69;
+  --color-world-gadget-accent: #9a8c98;
+
+  --color-world-master-primary: #000814;
+  --color-world-master-secondary: #001d3d;
+  --color-world-master-accent: #ffd60a;
+
+  --color-ui-bg: #0a0a0f;
+  --color-ui-panel: #1a1a2e;
+  --color-ui-text: #f5f5f5;
+  --color-ui-dim: #888888;
+  --color-ui-accent: #ffd60a;
+  --color-ui-danger: #e63946;
+  --color-ui-success: #52b788;
+
+  --animate-blink-slow: blink 1.2s step-end infinite;
+  --animate-pixel-pop: pixel-pop 200ms steps(3) forwards;
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pixel-pop {
+  0% {
+    transform: scale(0.8);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Press Start 2P loaded locally for offline-first support. */
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('/assets/fonts/PressStart2P-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-ui-bg);
+  color: var(--color-ui-text);
+  font-family: var(--font-pixel);
+  /* Disable selection by default; inputs re-enable below. */
+  -webkit-user-select: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+img,
+canvas,
+video {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* CRT scanline overlay. Off by default, toggled via the `.crt-effect` class. */
+.crt-effect::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.18) 0,
+      rgba(0, 0, 0, 0.18) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 55%,
+      rgba(0, 0, 0, 0.45) 100%
+    );
+  mix-blend-mode: multiply;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+/* Generic focus ring tuned for the pixel aesthetic. */
+*:focus-visible {
+  outline: 2px solid var(--color-ui-accent);
+  outline-offset: 2px;
+}
